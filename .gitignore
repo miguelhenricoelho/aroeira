@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+dist/
+target/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
