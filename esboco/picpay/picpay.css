@@ -1,0 +1,36 @@
+.heroi {
+  position: sticky;
+  top: var(--topo-heroi, var(--altura-menu));
+  z-index: 1;
+  transform-origin: 50% 30%;
+}
+
+.folha-pagina {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--raio-folha) var(--raio-folha) 0 0;
+  background: var(--cor-calcada);
+  box-shadow: var(--sombra-folha);
+  overflow: clip;
+}
+
+.folha-pagina > * { position: relative; }
+
+/* O hero escurece e recua enquanto a folha sobe (só transform e opacity). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroi {
+      animation: heroi-recua linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes heroi-recua {
+  to { opacity: 0.35; transform: scale(0.965); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroi { position: relative; top: 0; }
+}

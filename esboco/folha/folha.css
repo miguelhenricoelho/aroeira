@@ -1,0 +1,55 @@
+.folha { width: 100%; height: auto; overflow: visible; }
+
+.folha__nervura {
+  fill: none;
+  stroke: var(--cor-aroeira-funda);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.folha__contorno {
+  fill: var(--cor-calcada);
+  stroke: var(--cor-aroeira);
+  stroke-width: 1.6;
+}
+
+.folha__preenchimento {
+  fill: var(--cor-aroeira);
+  transition: opacity var(--dur-entrada) var(--curva);
+}
+
+.folha__veio {
+  fill: none;
+  stroke: var(--cor-calcada);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: opacity var(--dur-entrada) var(--curva);
+}
+
+.folha__foliolo[data-estado='vazio'] .folha__preenchimento,
+.folha__foliolo[data-estado='vazio'] .folha__veio { opacity: 0; }
+
+/* Você: o folíolo da ponta, sempre com o contorno Pimenta-rosa. */
+.folha__voce .folha__contorno { stroke: var(--cor-pimenta); stroke-width: 3; }
+.folha__voce .folha__preenchimento { fill: var(--cor-pimenta); }
+.folha__voce[data-estado='espera'] .folha__preenchimento,
+.folha__voce[data-estado='espera'] .folha__veio { opacity: 0; }
+
+/* Marca do logo: tudo cheio, sem destaque. */
+.folha--marca .folha__voce .folha__contorno { stroke: var(--cor-aroeira); stroke-width: 1.6; }
+.folha--marca .folha__voce .folha__preenchimento { fill: var(--cor-aroeira); opacity: 1; }
+.folha--marca .folha__voce .folha__veio { opacity: 1; }
+
+/* Versão para o fundo escuro do painel da TV. */
+.folha--escura .folha__nervura { stroke: var(--cor-folha-clara); }
+.folha--escura .folha__contorno { fill: var(--cor-aroeira-funda); stroke: var(--cor-folha-clara); }
+.folha--escura .folha__preenchimento { fill: var(--cor-folha-clara); }
+.folha--escura .folha__veio { stroke: var(--cor-aroeira-funda); }
+
+/* Versão clara (marca sobre fundo verde). */
+.folha--clara .folha__nervura { stroke: var(--cor-calcada); }
+.folha--clara .folha__contorno { fill: var(--cor-calcada); stroke: var(--cor-calcada); }
+.folha--clara .folha__preenchimento { fill: var(--cor-calcada); }
+.folha--clara .folha__voce .folha__contorno { stroke: var(--cor-calcada); }
+.folha--clara .folha__voce .folha__preenchimento { fill: var(--cor-calcada); }
+.folha--clara .folha__veio { stroke: var(--cor-aroeira-funda); }
