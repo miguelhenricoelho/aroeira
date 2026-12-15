@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Esboço · Sistema de senhas da Aroeira</title>
+    <link rel="icon" href="/esboco/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/esboco/esboco.js"></script>
+  </head>
+  <body>
+    <main class="esboco container">
+      <header class="esboco__cabeca">
+        <p class="rotulo">Esboço navegável · todos os números são exemplos</p>
+        <h1>Sistema de senhas da Clínica Aroeira</h1>
+        <p>As telas abaixo usam as cores, as fontes e os textos do DNA aprovado. Nada aqui grava dados: o back em Java entra na construção.</p>
+      </header>
+
+      <section aria-labelledby="publico">
+        <h2 id="publico">Parte pública</h2>
+        <ul class="esboco__lista">
+          <li><a href="/">Início</a><span>Rolagem estilo PicPay, ferramenta de prioridade, mapa, WhatsApp. Teste os estados: <a href="/?estado=aberto">aberto</a>, <a href="/?estado=pico">pico</a>, <a href="/?estado=fechado">fechado</a>.</span></li>
+          <li><a href="/nossa-historia/nossa-historia.html">Nossa história</a><span>Página interna típica, com rolagem estilo PicPay.</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="celular">
+        <h2 id="celular">Página do celular</h2>
+        <ul class="esboco__lista">
+          <li><a href="/acompanhar/acompanhar.html?estado=fila&simular">Na fila (com a folha esvaziando)</a><span>Uma chamada a cada 3 segundos, até faltar 1 pessoa.</span></li>
+          <li><a href="/acompanhar/acompanhar.html?estado=perto">Faltam 2</a><span></span></li>
+          <li><a href="/acompanhar/acompanhar.html?estado=chamada">Sua vez</a><span>O celular vibra (no aparelho de verdade, depois de um toque).</span></li>
+          <li><a href="/acompanhar/acompanhar.html?estado=ausente">Ausente</a><span></span></li>
+          <li><a href="/acompanhar/acompanhar.html?estado=entrada">Entrar com senha e código</a><span>Validação ao sair do campo.</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sistema">
+        <h2 id="sistema">Telas da recepção</h2>
+        <ul class="esboco__lista">
+          <li><a href="/totem/totem.html">Totem (1080 × 1920, em pé)</a><span>Fluxo completo: exame, atendimento, senha com QR real. <a href="/totem/totem.html?etapa=fechado">Fora do horário</a>.</span></li>
+          <li><a href="/tv/tv.html">Painel da TV (1920 × 1080)</a><span>Uma chamada nova a cada 10 segundos. Toque em “Ativar som da chamada” para ouvir o som e a voz.</span></li>
+          <li><a href="/guiche/guiche.html">Guichê</a><span>Atalhos C, R, I, F e A funcionando com os dados de exemplo.</span></li>
+        </ul>
+      </section>
+
+      <section id="privacidade" aria-labelledby="pendente">
+        <h2 id="pendente">Ficam para a construção</h2>
+        <p>Política de privacidade, administração (relatórios, cadastros, regra de prioridade), login com as duas senhas e a vitrine do modo demonstração.</p>
+      </section>
+    </main>
+  </body>
+</html>

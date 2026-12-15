@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Painel da recepção · Clínica Aroeira Diagnósticos</title>
+    <link rel="icon" href="/esboco/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/tv/tv.js"></script>
+  </head>
+  <body class="tv">
+    <header class="tv__topo">
+      <div class="tv__marca" data-marca></div>
+      <div class="tv__topo-direita">
+        <button class="tv__som" type="button" data-ativar-som hidden></button>
+        <p class="tv__hora numero" data-hora></p>
+      </div>
+    </header>
+
+    <main class="tv__principal">
+      <section class="tv__agora" aria-labelledby="tv-agora">
+        <h1 id="tv-agora" class="tv__rotulo">Chamando agora</h1>
+        <div class="tv__cartao" data-atual aria-live="assertive"></div>
+      </section>
+
+      <section class="tv__ultimas" aria-labelledby="tv-ultimas">
+        <h2 id="tv-ultimas" class="tv__rotulo">Últimas chamadas</h2>
+        <ol class="tv__lista" data-ultimas></ol>
+      </section>
+    </main>
+
+    <footer class="tv__base">
+      <p>Acompanhe pelo celular: aponte a câmera para o QR do seu ticket.</p>
+      <p class="tv__lei">A fila preferencial é chamada antes, por lei.</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Totem · Clínica Aroeira Diagnósticos</title>
+    <link rel="icon" href="/esboco/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/totem/totem.js"></script>
+  </head>
+  <body class="totem">
+    <header class="totem__topo">
+      <div class="totem__marca" data-marca></div>
+      <p class="totem__hora numero" data-hora></p>
+    </header>
+    <main class="totem__palco" data-palco aria-live="polite"></main>
+    <dialog class="totem__dialogo" data-dialogo aria-labelledby="dialogo-titulo">
+      <div class="totem__dialogo-topo">
+        <h2 id="dialogo-titulo">Tenho direito à fila preferencial?</h2>
+        <button class="botao botao--secundario" type="button" data-fechar-dialogo>Fechar</button>
+      </div>
+      <div data-ferramenta></div>
+    </dialog>
+  </body>
+</html>

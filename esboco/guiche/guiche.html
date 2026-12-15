@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Guichê 2 · Área da equipe · Aroeira</title>
+    <link rel="icon" href="/esboco/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/guiche/guiche.js"></script>
+  </head>
+  <body class="guiche">
+    <header class="guiche__topo">
+      <div class="guiche__topo-esquerda">
+        <a class="guiche__marca" href="/" data-marca></a>
+        <nav class="guiche__abas" aria-label="Área da equipe">
+          <a href="/guiche/guiche.html" aria-current="page">Guichê</a>
+          <a href="/esboco/esboco.html#admin">Administração</a>
+        </nav>
+      </div>
+      <div class="guiche__pessoa">
+        <span><strong>Guichê 2</strong> · Socorro</span>
+        <button class="botao botao--secundario guiche__sair" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="guiche__grade">
+      <section class="guiche__atual" aria-labelledby="atual-titulo">
+        <h1 id="atual-titulo" class="oculto">Atendimento no guichê</h1>
+        <div class="guiche__cartao" data-cartao></div>
+        <div class="guiche__acoes">
+          <button class="botao botao--primario guiche__chamar" type="button" data-acao="chamar">
+            Chamar próxima <kbd>C</kbd>
+          </button>
+          <div class="guiche__secundarias">
+            <button class="botao botao--secundario" type="button" data-acao="rechamar">Rechamar <kbd>R</kbd></button>
+            <button class="botao botao--secundario" type="button" data-acao="iniciar">Iniciar atendimento <kbd>I</kbd></button>
+            <button class="botao botao--secundario" type="button" data-acao="finalizar">Finalizar <kbd>F</kbd></button>
+            <button class="botao botao--secundario" type="button" data-acao="ausente">Marcar ausente <kbd>A</kbd></button>
+          </div>
+        </div>
+        <p class="guiche__aviso" role="status" data-aviso></p>
+      </section>
+
+      <aside class="guiche__fila" aria-labelledby="fila-titulo">
+        <h2 id="fila-titulo">Fila agora</h2>
+        <dl class="guiche__numeros" data-numeros></dl>
+        <div class="guiche__regra" data-regra></div>
+        <h3 class="guiche__subtitulo">Próximas na ordem da regra</h3>
+        <ol class="guiche__lista" data-lista></ol>
+        <p class="guiche__nota">A ordem vem do servidor. O guichê só pede “chamar próxima”.</p>
+      </aside>
+    </main>
+  </body>
+</html>

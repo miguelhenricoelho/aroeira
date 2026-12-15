@@ -1,0 +1,8 @@
+.esboco { display: grid; gap: var(--e-6); padding-block: var(--e-8); max-width: 52rem; }
+.esboco__cabeca { display: grid; gap: var(--e-2); }
+.esboco h1 { font-size: var(--titulo-hero); }
+.esboco h2 { font-size: var(--titulo-secao); margin-bottom: var(--e-2); }
+.esboco__lista { list-style: none; padding: 0; display: grid; }
+.esboco__lista li { display: grid; gap: 0.25rem; padding-block: var(--e-2); border-top: var(--borda); }
+.esboco__lista li > a { font-weight: 700; font-size: 1.25rem; }
+.esboco__lista span { color: var(--cor-casca-media); }

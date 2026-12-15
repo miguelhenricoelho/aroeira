@@ -1,0 +1,147 @@
+/*
+  Painel da TV (1920 × 1080, lido de longe).
+  EXCEÇÃO aprovada (adendo J.7): só a senha atual (22vh ≈ 238 px) e o número do guichê (16vh ≈ 173 px)
+  passam de 72 px. Distância de leitura usada: 8 m numa TV de 50". Todo o resto fica em até 64 px.
+*/
+.tv {
+  --tv-rotulo: 3.7vh;   /* 40 px */
+  --tv-texto: 3vh;      /* 32 px */
+  --tv-lista: 5.9vh;    /* 64 px */
+  --tv-senha: 22vh;     /* exceção */
+  --tv-guiche: 16vh;    /* exceção */
+
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--cor-aroeira-funda);
+  color: var(--cor-calcada);
+}
+
+.tv__topo,
+.tv__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.6vh 4vw;
+}
+
+.tv__marca { display: flex; align-items: center; gap: 1.2vw; }
+.tv__folha { width: 3vh; transform: rotate(18deg); }
+
+.tv__nome { display: flex; flex-direction: column; font-family: var(--fonte-titulo); font-size: var(--tv-rotulo); line-height: 1; }
+.tv__nome span { margin-top: 0.6vh; font-family: var(--fonte-texto); font-size: 2.2vh; color: var(--cor-folha-clara); letter-spacing: 0.04em; }
+
+.tv__hora { font-size: 4.4vh; font-weight: 650; }
+
+.tv__principal {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 4vw;
+  padding: 0 4vw;
+  min-height: 0;
+}
+
+.tv__rotulo {
+  margin-bottom: 2.4vh;
+  font-family: var(--fonte-texto);
+  font-size: var(--tv-rotulo);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--cor-folha-clara);
+}
+
+.tv__agora { display: flex; flex-direction: column; min-height: 0; }
+
+.tv__cartao {
+  view-transition-name: chamada;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3vw;
+  padding: 4vh 3.5vw;
+  border-radius: 1.2vh;
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+}
+
+.tv__senha {
+  font-size: var(--tv-senha);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+}
+
+.tv__guiche {
+  display: grid;
+  justify-items: center;
+  padding-left: 3vw;
+  border-left: 0.5vh solid var(--cor-aroeira);
+}
+
+.tv__guiche-rotulo { font-size: var(--tv-rotulo); font-weight: 650; color: var(--cor-casca-media); }
+.tv__guiche-numero { font-size: var(--tv-guiche); font-weight: 800; line-height: 0.95; color: var(--cor-aroeira-funda); }
+
+/* Últimas chamadas penduradas na nervura da folha. */
+.tv__ultimas { display: flex; flex-direction: column; min-height: 0; }
+
+.tv__lista {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-content: space-between;
+  margin: 0;
+  padding: 1vh 0 3vh 2.6vw;
+  list-style: none;
+  border-left: 0.35vh solid var(--cor-folha-clara);
+}
+
+.tv__lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6vw;
+  view-transition-name: none;
+}
+
+.tv__lista li:first-child { view-transition-name: ultima; }
+
+.tv__item-folha {
+  align-self: center;
+  width: 2vw;
+  margin-left: -2.6vw;
+  fill: var(--cor-folha-clara);
+}
+
+.tv__item-senha { font-size: var(--tv-lista); font-weight: 750; line-height: 1.1; }
+.tv__item-guiche { font-size: var(--tv-texto); color: var(--cor-folha-clara); }
+
+.tv__base { font-size: var(--tv-texto); border-top: 1px solid var(--cor-calcada-14); }
+.tv__lei { color: var(--cor-folha-clara); }
+
+.tv__topo-direita { display: flex; align-items: center; gap: 2.4vw; }
+
+.tv__som {
+  display: inline-flex;
+  align-items: center;
+  gap: 1vw;
+  padding: 1.4vh 2vw;
+  border: 0;
+  border-radius: 1vh;
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+  font-size: var(--tv-texto);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tv__som[hidden] { display: none; }
+.tv__som .icone { width: 4vh; height: 4vh; }
+.tv :focus-visible { outline: 0.5vh solid var(--cor-calcada); outline-offset: 0.6vh; }
+
+/* Transição da chamada: a senha nova sobe; a anterior desce para a lista. */
+::view-transition-new(chamada) { animation: chamada-entra 620ms var(--curva) both; }
+::view-transition-old(chamada) { animation: chamada-sai 300ms var(--curva) both; }
+
+@keyframes chamada-entra { from { opacity: 0; transform: translateY(6%); } }
+@keyframes chamada-sai { to { opacity: 0; transform: translateY(-4%); } }
