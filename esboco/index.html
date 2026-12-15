@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <title>Clínica Aroeira Diagnósticos · Você sabe quanto falta</title>
+    <meta name="description" content="Tire a senha no totem e acompanhe pelo celular quantas pessoas faltam até a sua vez. Clínica Aroeira Diagnósticos, Aldeota, Fortaleza." />
+    <link rel="icon" href="/esboco/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/inicio/inicio.js"></script>
+  </head>
+  <body>
+    <header id="menu"></header>
+
+    <main class="pagina-picpay">
+      <section class="heroi" aria-labelledby="heroi-titulo">
+        <div class="heroi__grade container">
+          <div class="heroi__texto">
+            <p class="rotulo">Aldeota, Fortaleza · desde 2012</p>
+            <h1 id="heroi-titulo">Na Aroeira, você sabe quanto falta.</h1>
+            <p class="heroi__apoio">
+              Tire a senha no totem, aponte o celular para o QR e acompanhe de onde estiver quantas pessoas
+              faltam até a sua vez. Sem aplicativo e sem cadastro.
+            </p>
+            <div class="heroi__acoes">
+              <a class="botao botao--primario" href="/acompanhar/acompanhar.html">Acompanhar minha senha</a>
+              <a class="heroi__link" href="#como-funciona">Ver como funciona</a>
+            </div>
+            <p class="heroi__estado" data-estado-horario></p>
+          </div>
+
+          <figure class="heroi__visor" aria-label="Exemplo da tela do celular">
+            <div class="heroi__folha" data-folha-heroi></div>
+            <figcaption class="heroi__cartao">
+              <span class="heroi__exemplo">Exemplo</span>
+              <span class="heroi__senha numero">N041</span>
+              <span class="heroi__falta">Faltam 6 pessoas antes de você</span>
+              <span class="heroi__tempo">Estimativa: 15 a 20 minutos</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="folha-pagina">
+        <section class="agora" aria-labelledby="agora-titulo">
+          <div class="container agora__grade">
+            <div>
+              <h2 id="agora-titulo" class="agora__titulo">Agora na recepção</h2>
+              <p class="agora__nota">Os números mudam sozinhos ao longo do dia. <span class="agora__exemplo">Valores de exemplo no esboço.</span></p>
+            </div>
+            <dl class="agora__numeros">
+              <div><dt>pessoas esperando</dt><dd class="numero">14</dd></div>
+              <div><dt>de espera estimada</dt><dd class="numero">15–20 <small>min</small></dd></div>
+              <div><dt>guichês atendendo</dt><dd class="numero">3</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="passos" id="como-funciona" aria-labelledby="passos-titulo">
+          <div class="container passos__grade">
+            <div class="passos__cabeca">
+              <h2 id="passos-titulo">Três toques no totem. O resto, no seu celular.</h2>
+              <p>Ninguém precisa ficar olhando a TV para não perder a vez.</p>
+            </div>
+            <ol class="passos__lista">
+              <li>
+                <span class="passos__folha" data-passo-folha="1"></span>
+                <div>
+                  <h3>Tire a senha no totem</h3>
+                  <p>Escolha o exame e o tipo de atendimento. A tela é de toque e não precisa digitar nada.</p>
+                </div>
+              </li>
+              <li>
+                <span class="passos__folha" data-passo-folha="2"></span>
+                <div>
+                  <h3>Aponte o celular para o QR</h3>
+                  <p>A página mostra quantas pessoas faltam e o tempo estimado. Ela não pede nome nem documento.</p>
+                </div>
+              </li>
+              <li>
+                <span class="passos__folha" data-passo-folha="3"></span>
+                <div>
+                  <h3>Aguarde com calma</h3>
+                  <p>Quando faltarem 3 pessoas, a página avisa. Na sua vez, a senha aparece no painel, com som e voz.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="prioridade" id="prioridade" aria-labelledby="prioridade-titulo">
+          <div class="container prioridade__grade">
+            <div class="prioridade__texto">
+              <h2 id="prioridade-titulo">Quem tem prioridade, pela lei</h2>
+              <p>
+                A fila preferencial é chamada antes da normal. Por isso, quem está na fila normal pode ver a posição
+                subir um pouco: é a lei sendo cumprida, e a página explica isso.
+              </p>
+              <details class="prioridade__lista">
+                <summary>Ver a lista completa de quem tem prioridade</summary>
+                <ul>
+                  <li>Pessoas com 60 anos ou mais. Quem tem 80 anos ou mais vem antes dos demais idosos.</li>
+                  <li>Gestantes, lactantes e pessoas com criança de colo.</li>
+                  <li>Pessoas com deficiência, com transtorno do espectro autista ou com mobilidade reduzida.</li>
+                  <li>Pessoas com obesidade.</li>
+                  <li>Doadores de sangue, depois de todos os outros grupos, com comprovante de até 120 dias.</li>
+                </ul>
+              </details>
+            </div>
+            <div class="prioridade__ferramenta" data-ferramenta></div>
+          </div>
+        </section>
+
+        <section class="perguntas" aria-labelledby="perguntas-titulo">
+          <div class="container perguntas__grade">
+            <h2 id="perguntas-titulo">O que mais perguntam na recepção</h2>
+            <div class="perguntas__lista">
+              <details open>
+                <summary>Falta muito?</summary>
+                <p>A página do celular mostra quantas pessoas faltam e uma estimativa em minutos, calculada pelo ritmo real dos guichês. Ela atualiza sozinha.</p>
+              </details>
+              <details>
+                <summary>Já passou a minha vez?</summary>
+                <p>A página mostra o estado da sua senha: na fila, chamada, em atendimento ou finalizada. Quando ela é chamada, a tela muda e o celular vibra.</p>
+              </details>
+              <details>
+                <summary>Posso sair e voltar?</summary>
+                <p>Pode, desde que volte antes da sua vez. A senha é chamada até 3 vezes antes de ficar ausente, e a recepção pode reativá-la.</p>
+              </details>
+              <details>
+                <summary>Preciso instalar algum aplicativo?</summary>
+                <p>Não. Basta apontar a câmera do celular para o QR do ticket. A página não mostra nenhum dado seu, só a senha.</p>
+              </details>
+              <details>
+                <summary>E se eu não tiver celular?</summary>
+                <p>A senha sai impressa no ticket e é chamada no painel da recepção, com som e voz.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="onde" aria-labelledby="onde-titulo">
+          <div class="container onde__grade">
+            <div class="onde__cabeca">
+              <h2 id="onde-titulo">É ali, na aroeira</h2>
+              <dl class="onde__horarios">
+                <div><dt>Segunda a sexta</dt><dd class="numero">6h às 17h</dd></div>
+                <div><dt>Sábado</dt><dd class="numero">6h às 11h</dd></div>
+                <div><dt>Maior movimento</dt><dd class="numero">6h às 9h</dd></div>
+              </dl>
+            </div>
+            <div data-mapa></div>
+          </div>
+        </section>
+
+        <section class="contato" aria-labelledby="contato-titulo">
+          <div class="container contato__grade">
+            <div>
+              <h2 id="contato-titulo">Ficou alguma dúvida?</h2>
+              <p data-contato-texto>A recepção responde pelo WhatsApp durante o horário de atendimento.</p>
+            </div>
+            <div class="contato__acoes">
+              <a class="botao botao--primario" data-zap data-zap-contato target="_blank" rel="noopener"></a>
+              <a class="contato__link" href="mailto:contato@aroeira.fake" data-icone="email">contato@aroeira.fake</a>
+              <a class="contato__link" href="https://www.instagram.com/clinicaaroeira.fake" target="_blank" rel="noopener" data-icone="instagram">@clinicaaroeira.fake</a>
+            </div>
+            <p class="contato__urgencia">Em caso de emergência, ligue 192 ou procure um pronto atendimento.</p>
+          </div>
+        </section>
+
+        <section class="final" aria-labelledby="final-titulo">
+          <div class="container final__grade">
+            <div class="final__folha" data-folha-final></div>
+            <h2 id="final-titulo">Já tirou a sua senha?</h2>
+            <a class="botao botao--claro final__botao" href="/acompanhar/acompanhar.html">Acompanhar minha senha</a>
+            <p>Aponte a câmera para o QR do ticket ou digite a senha e o código impresso.</p>
+          </div>
+        </section>
+
+        <footer id="rodape"></footer>
+      </div>
+    </main>
+  </body>
+</html>

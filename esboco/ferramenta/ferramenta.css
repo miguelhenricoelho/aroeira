@@ -1,0 +1,119 @@
+.ferramenta {
+  padding: var(--e-4);
+  border-radius: var(--raio);
+  background: var(--cor-sombra);
+}
+
+.ferramenta__tela { display: grid; gap: var(--e-3); }
+
+.ferramenta__barra {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cor-calcada);
+  overflow: hidden;
+}
+
+.ferramenta__barra span {
+  display: block;
+  height: 100%;
+  background: var(--cor-aroeira);
+  transform-origin: left;
+  transform: scaleX(var(--progresso));
+  transition: transform var(--dur-entrada) var(--curva);
+}
+
+.ferramenta__pergunta,
+.ferramenta__resultado { font-size: var(--titulo-secao); outline: none; }
+
+.ferramenta__resultado { color: var(--cor-aroeira-funda); }
+
+.ferramenta__grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1);
+  padding: 0;
+  list-style: none;
+}
+
+.ferramenta__grupos li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--cor-calcada);
+  font-size: var(--texto-min);
+}
+
+.ferramenta__opcoes { display: grid; gap: var(--e-2); }
+
+.ferramenta__opcao {
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+  font-size: var(--texto-botao);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ferramenta__opcao[aria-pressed='true'] { border-color: var(--cor-aroeira-funda); background: var(--cor-aroeira-12); }
+
+@media (hover: hover) {
+  .ferramenta__opcao:hover { border-color: var(--cor-aroeira-funda); }
+}
+
+.ferramenta__voltar {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-aroeira-funda);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ferramenta__nota { color: var(--cor-casca-media); }
+
+.ferramenta__acoes { display: grid; gap: var(--e-2); justify-items: start; }
+
+.ferramenta__incluir { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
+
+.ferramenta__incluir input {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid var(--cor-casca-media);
+  border-radius: 4px;
+  background: var(--cor-calcada);
+  display: grid;
+  place-content: center;
+}
+
+.ferramenta__incluir input::after {
+  content: '';
+  width: 0.75rem;
+  height: 0.4rem;
+  border-left: 3px solid var(--cor-calcada);
+  border-bottom: 3px solid var(--cor-calcada);
+  transform: rotate(-45deg) translate(1px, -1px);
+  opacity: 0;
+}
+
+.ferramenta__incluir input:checked { background: var(--cor-aroeira-funda); border-color: var(--cor-aroeira-funda); }
+.ferramenta__incluir input:checked::after { opacity: 1; }
+
+@media (min-width: 48rem) {
+  .ferramenta { padding: var(--e-5); }
+  .ferramenta__opcoes { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+}
+
+/* No totem: tudo maior para o toque. */
+.ferramenta--totem { background: var(--cor-calcada); padding: 0; }
+.ferramenta--totem .ferramenta__opcao { min-height: 5.5rem; font-size: 1.25rem; }
+.ferramenta--totem .ferramenta__opcoes { grid-template-columns: 1fr; }
+.ferramenta--totem .botao { min-height: 5rem; font-size: 1.25rem; }
