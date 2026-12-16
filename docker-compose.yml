@@ -1,0 +1,40 @@
+# Ambiente local: PostgreSQL 16 e o back em Java.
+# Copie .env.example para .env e troque os valores antes de subir: docker compose up --build
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aroeira
+      POSTGRES_USER: aroeira
+      POSTGRES_PASSWORD: ${AROEIRA_BANCO_SENHA:?defina AROEIRA_BANCO_SENHA no .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-do-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aroeira -d aroeira"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      AROEIRA_BANCO_URL: jdbc:postgresql://banco:5432/aroeira
+      AROEIRA_BANCO_USUARIO: aroeira
+      AROEIRA_BANCO_SENHA: ${AROEIRA_BANCO_SENHA}
+      AROEIRA_JWT_SEGREDO: ${AROEIRA_JWT_SEGREDO:?defina AROEIRA_JWT_SEGREDO no .env}
+      AROEIRA_ORIGENS: http://localhost:5173,http://localhost:4173
+      AROEIRA_COOKIES_SEGUROS: "false"
+      AROEIRA_SEMPRE_ABERTO: ${AROEIRA_SEMPRE_ABERTO:-true}
+      AROEIRA_ADMIN_EMAIL: ${AROEIRA_ADMIN_EMAIL:-}
+      AROEIRA_ADMIN_SENHA: ${AROEIRA_ADMIN_SENHA:-}
+      AROEIRA_SENHA_DA_AREA: ${AROEIRA_SENHA_DA_AREA:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  dados-do-banco:
