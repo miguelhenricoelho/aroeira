@@ -22,17 +22,109 @@ jobs:
           cache: maven
 
       - name: Compilar e testar
-        run: |
-          set -o pipefail
-          ./mvnw -B verify -Dsurefire.useFile=false -DtrimStackTrace=true 2>&1 | tee maven.log
+        run: ./mvnw -B verify -Dsurefire.useFile=false -DtrimStackTrace=true
 
-      - name: Resumir os erros
-        if: failure()
+  frontend:
+    name: Front (React + Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  ponta-a-ponta:
+    name: Ponta a ponta (navegador + back + banco)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    services:
+      banco:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: aroeira
+          POSTGRES_USER: aroeira
+          POSTGRES_PASSWORD: senha-do-banco-de-teste
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aroeira -d aroeira"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      AROEIRA_BANCO_URL: jdbc:postgresql://localhost:5432/aroeira
+      AROEIRA_BANCO_USUARIO: aroeira
+      AROEIRA_BANCO_SENHA: senha-do-banco-de-teste
+      AROEIRA_JWT_SEGREDO: segredo-usado-apenas-no-teste-de-ponta-a-ponta-0123
+      AROEIRA_COOKIES_SEGUROS: "false"
+      AROEIRA_SEMPRE_ABERTO: "true"
+      AROEIRA_ADMIN_EMAIL: admin@teste.fake
+      AROEIRA_ADMIN_SENHA: senha-do-admin-de-teste
+      AROEIRA_SENHA_DA_AREA: area-de-teste
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Subir o back
+        working-directory: backend
         run: |
-          grep -E "ERROR|FAIL|Caused by|expected|Expect|but was" maven.log \
-            | grep -vE "^\s+at " | head -200 > erros.txt || true
-          split -l 20 erros.txt parte_
-          for parte in parte_*; do
-            mensagem=$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "$parte" | sed ':a;N;$!ba;s/\n/%0A/g')
-            echo "::error title=Maven::${mensagem}"
+          ./mvnw -B -q package -DskipTests
+          nohup java -jar target/fila-1.0.0.jar > ../back.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/api/publico/aroeira/situacao > /dev/null && exit 0
+            sleep 2
           done
+          cat ../back.log
+          exit 1
+
+      - name: Subir o front
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          nohup npx vite preview > ../front.log 2>&1 &
+          npx playwright install --with-deps chromium
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4173/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat ../front.log
+          exit 1
+
+      - name: Testar no navegador
+        working-directory: frontend
+        run: npx playwright test
+
+      - name: Mostrar os prints
+        if: always()
+        working-directory: frontend
+        run: |
+          for arquivo in e2e/prints/*.jpg; do
+            [ -f "$arquivo" ] || continue
+            echo "PRINT-INICIO $(basename "$arquivo")"
+            base64 -w 1000 "$arquivo"
+            echo "PRINT-FIM"
+          done
+
+      - name: Log do back
+        if: failure()
+        run: tail -n 200 back.log
