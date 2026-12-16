@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/target
+**/.env
+esboco
+.github
+frontend/e2e/prints
+frontend/test-results

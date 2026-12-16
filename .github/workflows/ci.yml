@@ -128,3 +128,51 @@ jobs:
       - name: Log do back
         if: failure()
         run: tail -n 200 back.log
+
+  imagem:
+    name: Imagem do Render (site + API no mesmo serviço)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    services:
+      banco:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: aroeira
+          POSTGRES_USER: aroeira
+          POSTGRES_PASSWORD: senha-do-banco-de-teste
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aroeira -d aroeira"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construir a imagem
+        run: docker build -t aroeira .
+
+      - name: Subir e conferir
+        run: |
+          docker run -d --name aroeira --network host \
+            -e AROEIRA_BANCO_URL=jdbc:postgresql://localhost:5432/aroeira \
+            -e AROEIRA_BANCO_USUARIO=aroeira -e AROEIRA_BANCO_SENHA=senha-do-banco-de-teste \
+            -e AROEIRA_JWT_SEGREDO=segredo-usado-apenas-no-teste-da-imagem-0123456 \
+            aroeira
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/api/publico/aroeira/situacao > /dev/null && break
+            sleep 2
+          done
+          set -e
+          curl -sf http://localhost:8080/api/publico/aroeira/situacao
+          echo
+          curl -sf http://localhost:8080/ | grep -q '<div id="raiz">'
+          curl -sf http://localhost:8080/s/token-qualquer | grep -q '<div id="raiz">'
+          curl -sf http://localhost:8080/equipe/guiche | grep -q '<div id="raiz">'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/nao-existe)" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/arquivo-que-nao-existe.js)" = "404"
+          curl -sf http://localhost:8080/api/docs/openapi > /dev/null
+          echo "Imagem conferida"
+
+      - name: Log do contêiner
+        if: failure()
+        run: docker logs aroeira | tail -n 200
