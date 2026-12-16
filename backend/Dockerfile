@@ -1,5 +1,6 @@
 # Etapa 1: compila com o JDK 25 (os testes rodam no CI, não aqui).
 FROM eclipse-temurin:25-jdk AS construcao
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
