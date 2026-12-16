@@ -22,6 +22,7 @@ public class InicializacaoDaEquipe implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(InicializacaoDaEquipe.class);
     private static final String UNIDADE = "aroeira";
+    private static final String NOME_PADRAO = "Administração";
 
     private final UnidadeRepositorio unidades;
     private final UsuarioRepositorio usuarios;
@@ -34,7 +35,7 @@ public class InicializacaoDaEquipe implements ApplicationRunner {
 
     public InicializacaoDaEquipe(UnidadeRepositorio unidades, UsuarioRepositorio usuarios, PasswordEncoder codificador,
                                  Clock relogio,
-                                 @Value("${aroeira.inicial.admin-nome:Administração}") String adminNome,
+                                 @Value("${aroeira.inicial.admin-nome:}") String adminNome,
                                  @Value("${aroeira.inicial.admin-email:}") String adminEmail,
                                  @Value("${aroeira.inicial.admin-senha:}") String adminSenha,
                                  @Value("${aroeira.inicial.senha-da-area:}") String senhaDaArea) {
@@ -42,7 +43,8 @@ public class InicializacaoDaEquipe implements ApplicationRunner {
         this.usuarios = usuarios;
         this.codificador = codificador;
         this.relogio = relogio;
-        this.adminNome = adminNome;
+        // O nome padrão fica no Java: o .properties não é lido como UTF-8 e estragaria o "ç".
+        this.adminNome = adminNome.isBlank() ? NOME_PADRAO : adminNome;
         this.adminEmail = adminEmail;
         this.adminSenha = adminSenha;
         this.senhaDaArea = senhaDaArea;

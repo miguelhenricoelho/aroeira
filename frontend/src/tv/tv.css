@@ -148,15 +148,32 @@
 
 .tv__espera { margin: 0; font-size: var(--tv-texto); color: var(--cor-folha-clara); }
 
-/* Na demonstração, a TV vira um quadro dentro da página, com as mesmas proporções. */
+/* Na demonstração, a TV vira um quadro dentro da página: medidas em rem, não na altura da tela. */
 .tv--embutida {
-  --tv-rotulo: 1.25rem;
+  --tv-rotulo: 1rem;
   --tv-texto: 1rem;
   --tv-lista: 1.5rem;
-  --tv-senha: 4.5rem;
-  --tv-guiche: 3rem;
+  --tv-senha: clamp(3rem, 9vw, 4.5rem);
+  --tv-guiche: clamp(2.25rem, 6vw, 3rem);
 
   height: auto;
-  min-height: 22rem;
+  overflow: hidden;
   border-radius: var(--raio);
 }
+
+.tv--embutida .tv__topo,
+.tv--embutida .tv__base { flex-wrap: wrap; gap: var(--e-1) var(--e-2); padding: var(--e-2) var(--e-3); }
+.tv--embutida .tv__marca { gap: var(--e-1); }
+.tv--embutida .tv__folha { width: 1.25rem; }
+.tv--embutida .tv__nome span { margin-top: 0.25rem; font-size: var(--texto-min); }
+.tv--embutida .tv__hora { font-size: 1.375rem; }
+.tv--embutida .tv__topo-direita { gap: var(--e-2); }
+.tv--embutida .tv__som { gap: var(--e-1); padding: var(--e-1) var(--e-2); border-radius: var(--raio); }
+.tv--embutida .tv__som .icone { width: 1.25rem; height: 1.25rem; }
+.tv--embutida .tv__principal { grid-template-columns: minmax(0, 1fr); gap: var(--e-3); padding: var(--e-2) var(--e-3); }
+.tv--embutida .tv__rotulo { margin-bottom: var(--e-1); }
+.tv--embutida .tv__cartao { gap: var(--e-3); padding: var(--e-3); border-radius: var(--raio); }
+.tv--embutida .tv__guiche { padding-left: var(--e-3); border-left-width: 3px; }
+.tv--embutida .tv__lista { gap: var(--e-1); padding: var(--e-1) 0 var(--e-1) var(--e-3); border-left-width: 2px; }
+.tv--embutida .tv__lista li { gap: var(--e-2); }
+.tv--embutida .tv__item-folha { width: 1.25rem; margin-left: calc(-1 * var(--e-3) - 0.6rem); }

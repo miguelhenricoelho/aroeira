@@ -5,7 +5,7 @@ export const PERTO = 2;
 
 function estimativa(faixa) {
   const texto = textoDaFaixa(faixa);
-  return texto === 'agora' ? 'Estimativa: é a próxima.' : `Estimativa: ${texto.replace('–', ' a ')}.`;
+  return `Estimativa: ${texto.replace('–', ' a ')}.`;
 }
 
 function horaCurta(instante) {
@@ -26,7 +26,7 @@ export function telaDaSenha(senha) {
           variante: 'perto',
           aFrente: 0,
           titulo: 'Você é a próxima pessoa. Fique perto da recepção.',
-          estimativa: estimativa(senha.estimativa),
+          estimativa: '',
           apoio: 'A sua senha vai aparecer no painel da TV, com som e voz.',
         };
       }

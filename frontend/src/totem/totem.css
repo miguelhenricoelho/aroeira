@@ -218,9 +218,23 @@
 }
 
 /* Dentro da demonstração, o totem vira um painel da página, sem ocupar a tela inteira. */
-.totem--embutido { min-height: 0; border: var(--borda); border-radius: var(--raio); background: var(--cor-calcada); }
+.totem--embutido {
+  --texto-corpo: 1.125rem;
+  --texto-botao: 1.125rem;
+  --titulo-totem: 1.75rem;
+  --nome-cartao: 1.375rem;
+
+  min-height: 0;
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+}
 .totem--embutido .totem__topo { padding: var(--e-2) var(--e-3); }
 .totem--embutido .totem__palco { padding: var(--e-3); }
+.totem--embutido .totem__exame { min-height: 8rem; padding: var(--e-2); }
+.totem--embutido .totem__exame-nome { overflow-wrap: anywhere; }
+.totem--embutido .totem__agora { padding: var(--e-2) var(--e-3); }
+.totem--embutido .totem__exames { gap: var(--e-2); }
 
 /* Ticket impresso (térmica de 80 mm): só aparece na impressão. */
 .ticket-impresso { display: none; }

@@ -263,7 +263,8 @@ function Ticket({ senha, aoConcluir, imprimir }) {
             <Folha aFrente={aFrente} />
           </div>
           <p>
-            <strong>{falta}</strong> Estimativa: {textoDaFaixa(senha.estimativa).replace('–', ' a ')}.
+            <strong>{falta}</strong>
+            {aFrente > 0 && ` Estimativa: ${textoDaFaixa(senha.estimativa).replace('–', ' a ')}.`}
           </p>
         </div>
         <div className="totem__qr">
