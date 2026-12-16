@@ -1,0 +1,140 @@
+.acompanhar__principal {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 40rem;
+  padding-block: var(--e-4) var(--e-8);
+}
+
+.senha {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border-radius: var(--raio);
+  background: var(--cor-sombra);
+}
+
+.senha__cabeca { display: grid; gap: 0.25rem; padding-bottom: var(--e-3); border-bottom: var(--borda); }
+
+.senha__codigo {
+  font-size: var(--numero-destaque);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.senha__detalhe { color: var(--cor-casca-media); }
+
+.senha__estado {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  grid-template-areas: 'titulo titulo' 'folha texto';
+  gap: var(--e-2) var(--e-3);
+  align-items: center;
+}
+
+.senha__titulo { grid-area: titulo; font-size: var(--titulo-secao); }
+.senha__folha { grid-area: folha; }
+.senha__texto { grid-area: texto; }
+
+.senha__folha { transform: rotate(-6deg); }
+
+.senha__texto { display: grid; gap: var(--e-1); }
+.senha__estimativa { font-weight: 650; }
+
+.senha__lei {
+  padding: var(--e-2);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+}
+
+/* Sua vez: o único momento em que a Pimenta-rosa ocupa a tela. */
+.senha--chamada { background: var(--cor-pimenta); color: var(--cor-branca); }
+.senha--chamada .rotulo,
+.senha--chamada .senha__detalhe { color: var(--cor-branca); }
+.senha--chamada .senha__cabeca { border-color: var(--cor-calcada-14); }
+.senha--chamada .folha--vez,
+.senha--chamada .folha__contorno { fill: var(--cor-pimenta); stroke: var(--cor-calcada); }
+.senha--chamada .folha__nervura { stroke: var(--cor-calcada); }
+.senha--chamada .folha__preenchimento { fill: var(--cor-calcada); }
+.senha--chamada .folha__voce .folha__contorno { stroke: var(--cor-calcada); }
+.senha--chamada .folha__voce .folha__preenchimento { fill: var(--cor-calcada); }
+.senha--chamada .folha__veio { stroke: var(--cor-pimenta); }
+
+
+.ajuda { display: grid; gap: var(--e-2); justify-items: start; }
+.ajuda h2 { font-size: 1.375rem; }
+.ajuda details { width: 100%; border-top: var(--borda); padding-block: var(--e-1); }
+.ajuda details:last-of-type { border-bottom: var(--borda); }
+.ajuda summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 650; cursor: pointer; }
+.ajuda details p { padding-bottom: var(--e-1); }
+
+/* Entrada por senha e código */
+.entrada { display: grid; gap: var(--e-3); }
+.entrada h1 { font-size: var(--titulo-hero); }
+.entrada__form { display: grid; gap: var(--e-3); padding: var(--e-3); border-radius: var(--raio); background: var(--cor-sombra); }
+.entrada__nota { color: var(--cor-casca-media); }
+
+.campo { display: grid; gap: 0.375rem; }
+.campo label { font-weight: 650; }
+
+.campo input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.campo input::placeholder { color: var(--cor-casca-media); font-weight: 500; }
+.campo input[aria-invalid='true'] { border-color: var(--cor-pimenta); }
+.campo__erro { min-height: 3.2em; padding-left: var(--e-1); border-left: 3px solid var(--cor-pimenta); color: var(--cor-casca); font-weight: 650; visibility: hidden; }
+.campo__erro--visivel { visibility: visible; }
+
+@media (min-width: 48rem) {
+  .senha { padding: var(--e-5); }
+  .senha__estado { grid-template-columns: 9rem 1fr; grid-template-areas: 'folha titulo' 'folha texto'; gap: var(--e-2) var(--e-5); align-items: start; }
+}
+
+.acompanhar__carregando { padding-block: var(--e-8); color: var(--cor-casca-media); }
+
+.senha__conexao {
+  margin-top: var(--e-2);
+  font-size: var(--texto-min);
+  color: var(--cor-casca-media);
+}
+
+.senha--atendimento,
+.senha--finalizada { border-color: var(--cor-aroeira); }
+
+.ajuda__cancelar {
+  display: grid;
+  gap: var(--e-2);
+  padding-top: var(--e-3);
+  border-top: var(--borda);
+}
+
+.ajuda__cancelar-acoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+
+.ajuda__link {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-casca-media);
+  font-size: var(--texto-min);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Espaço reservado: a mensagem aparece sem empurrar nada. */
+.entrada__erro { min-height: 1.6em; margin: 0; color: var(--cor-pimenta); font-weight: 600; }

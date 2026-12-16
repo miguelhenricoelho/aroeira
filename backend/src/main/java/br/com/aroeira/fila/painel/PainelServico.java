@@ -67,7 +67,8 @@ public class PainelServico {
                 estimativa.aguardando(unidade, Serie.N),
                 estimativa.aguardando(unidade, Serie.P),
                 estimativa.paraQuemChegaAgora(unidade, Nivel.NORMAL).estimativa(),
-                estimativa.paraQuemChegaAgora(unidade, Nivel.PREFERENCIAL).estimativa());
+                estimativa.paraQuemChegaAgora(unidade, Nivel.PREFERENCIAL).estimativa(),
+                guiches.countByUnidadeIdAndAtivoTrue(unidade.getId()));
     }
 
     public record PainelDaTv(String unidade, List<NotificadorTempoReal.ChamadaNoPainel> ultimas) {
@@ -75,6 +76,6 @@ public class PainelServico {
 
     public record SituacaoAgora(String estado, LocalDateTime fechaAs, LocalDateTime proximaAbertura,
                                 long aguardandoNormal, long aguardandoPreferencial,
-                                Faixa esperaNormal, Faixa esperaPreferencial) {
+                                Faixa esperaNormal, Faixa esperaPreferencial, long guichesAtivos) {
     }
 }

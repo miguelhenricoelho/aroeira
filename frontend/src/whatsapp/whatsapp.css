@@ -1,0 +1,28 @@
+.zap-flutuante {
+  position: fixed;
+  right: max(var(--e-2), env(safe-area-inset-right));
+  bottom: max(var(--e-2), env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: var(--tamanho-flutuante);
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--cor-aroeira-funda);
+  color: var(--cor-calcada);
+  font-weight: 650;
+  font-size: var(--texto-botao);
+  text-decoration: none;
+  box-shadow: 0 6px 18px var(--cor-casca-16);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--dur-micro) var(--curva), transform var(--dur-micro) var(--curva);
+}
+
+.zap-flutuante--visivel { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (min-width: 64rem) {
+  .zap-flutuante { display: none; }
+}

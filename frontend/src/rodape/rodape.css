@@ -1,0 +1,70 @@
+.rodape {
+  position: relative;
+  z-index: 2;
+  background: var(--cor-aroeira-funda);
+  color: var(--cor-calcada);
+  padding-bottom: max(var(--e-4), env(safe-area-inset-bottom));
+}
+
+.rodape a { color: var(--cor-calcada); }
+
+.rodape__nervura { width: 100%; height: 3.5rem; }
+.rodape__nervura-linha { fill: none; stroke: var(--cor-folha-clara); stroke-width: 2; }
+.rodape__nervura-folhas { fill: var(--cor-folha-clara); }
+
+.rodape__grade {
+  display: grid;
+  gap: var(--e-5);
+  padding-block: var(--e-5);
+}
+
+.rodape__folha { display: block; width: 2rem; margin-bottom: var(--e-2); transform: rotate(18deg); }
+
+.rodape__nome { font-family: var(--fonte-titulo); font-size: 1.375rem; margin-bottom: var(--e-1); }
+
+.rodape .rodape__titulo {
+  margin-bottom: var(--e-2);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-min);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-folha-clara);
+}
+
+.rodape__lista { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+
+.rodape__lista a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .rodape__lista a:hover { text-decoration: underline; }
+}
+
+.rodape :focus-visible { outline-color: var(--cor-calcada); }
+
+.rodape__base {
+  display: grid;
+  gap: var(--e-2);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--cor-calcada-14);
+}
+
+.rodape__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-2);
+  font-size: var(--texto-min);
+}
+
+.rodape__equipe { color: var(--cor-folha-clara); text-decoration: none; }
+
+@media (min-width: 48rem) {
+  .rodape__grade { grid-template-columns: 1.4fr 1fr 1.3fr 1fr; }
+}

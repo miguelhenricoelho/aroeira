@@ -1,0 +1,59 @@
+.entrada-equipe {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--e-3);
+  background:
+    radial-gradient(circle at 15% 20%, var(--cor-aroeira-12), transparent 45%),
+    var(--cor-sombra);
+}
+
+.entrada-equipe__cartao {
+  width: min(100%, 28rem);
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-5) var(--e-4);
+  border-radius: var(--raio-folha);
+  background: var(--cor-calcada);
+  box-shadow: var(--sombra-folha);
+}
+
+.entrada-equipe__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+  font-weight: 650;
+  color: var(--cor-casca-media);
+}
+
+.entrada-equipe__folha { width: 1.25rem; transform: rotate(18deg); }
+
+.entrada-equipe__form { display: grid; gap: var(--e-1); }
+
+.entrada-equipe__form h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+  margin-bottom: var(--e-1);
+  font-size: var(--titulo-secao);
+}
+
+.entrada-equipe__form > p:not(.rotulo):not(.entrada-equipe__erro) { margin-bottom: var(--e-2); color: var(--cor-casca-media); }
+
+.entrada-equipe__form label { margin-top: var(--e-1); font-weight: 600; }
+
+.entrada-equipe__form input {
+  min-height: 3.25rem;
+  padding: 0 var(--e-2);
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-branca);
+  font: inherit;
+}
+
+.entrada-equipe__form input[aria-invalid='true'] { border-color: var(--cor-pimenta); }
+
+.entrada-equipe__form .botao { margin-top: var(--e-1); }
+
+/* Espaço reservado: o erro aparece sem mover o botão. */
+.entrada-equipe__erro { min-height: 1.6em; margin: 0; color: var(--cor-pimenta); font-weight: 600; }

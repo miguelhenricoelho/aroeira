@@ -1,0 +1,71 @@
+.demo { min-height: 100svh; padding-bottom: var(--e-6); background: var(--cor-sombra); }
+
+.demo__topo {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-3) var(--e-4);
+  background: var(--cor-calcada);
+  border-bottom: var(--borda);
+}
+
+.demo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  justify-self: start;
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  color: var(--cor-casca);
+  text-decoration: none;
+}
+
+.demo__folha { width: 1.25rem; transform: rotate(18deg); }
+.demo__texto h1 { max-width: 48rem; font-size: var(--titulo-secao); }
+
+.demo__controles {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-3) var(--e-4);
+}
+
+.demo__grupo { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+
+.demo__velocidades {
+  display: inline-flex;
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.demo__velocidade {
+  min-width: 3.5rem;
+  min-height: 3rem;
+  border: 0;
+  background: var(--cor-calcada);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.demo__velocidade + .demo__velocidade { border-left: 2px solid var(--cor-casca-media); }
+.demo__velocidade[aria-pressed='true'] { background: var(--cor-aroeira-funda); color: var(--cor-calcada); }
+
+.demo__aviso { min-height: 1.6em; margin: 0; color: var(--cor-casca-media); }
+
+.demo__palco {
+  display: grid;
+  gap: var(--e-3);
+  padding-inline: var(--e-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 72rem) {
+  .demo__palco { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .demo__painel--totem { grid-row: span 2; }
+}
+
+.demo__painel { display: grid; gap: var(--e-1); align-content: start; min-width: 0; }
+.demo__rotulo { font-family: var(--fonte-texto); font-size: var(--texto-min); font-weight: 650; color: var(--cor-casca-media); }
+
+.demo__guiche { border: var(--borda); border-radius: var(--raio); background: var(--cor-calcada); }
+
+.demo__nota { max-width: 48rem; margin: var(--e-4) var(--e-4) 0; color: var(--cor-casca-media); }

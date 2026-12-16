@@ -1,0 +1,11 @@
+.privacidade {
+  max-width: 46rem;
+  display: grid;
+  gap: var(--e-2);
+  padding-block: var(--e-8);
+}
+
+.privacidade h1 { font-size: var(--titulo-hero); }
+.privacidade h2 { margin-top: var(--e-3); font-size: var(--titulo-secao); }
+.privacidade ul { display: grid; gap: var(--e-1); padding-left: 1.25rem; }
+.privacidade__resumo { font-size: 1.25rem; }

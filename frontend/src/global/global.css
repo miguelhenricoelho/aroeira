@@ -1,0 +1,216 @@
+/* Tokens da Aroeira — todas as cores, transparências, medidas e tempos do projeto vivem aqui. */
+:root {
+  /* Paleta do DNA */
+  --cor-calcada: #f4f0e7;
+  --cor-sombra: #e7e0d1;
+  --cor-casca: #26221d;
+  --cor-casca-media: #5a5348;
+  --cor-aroeira: #2f5e47;
+  --cor-aroeira-funda: #21443a;
+  --cor-pimenta: #b3364a;
+  --cor-folha-clara: #8fb59a;
+  --cor-branca: #ffffff;
+
+  /* Transparências (também são tokens) */
+  --cor-casca-08: rgb(38 34 29 / 0.08);
+  --cor-casca-16: rgb(38 34 29 / 0.16);
+  --cor-casca-55: rgb(38 34 29 / 0.55);
+  --cor-calcada-00: rgb(244 240 231 / 0);
+  --cor-calcada-92: rgb(244 240 231 / 0.92);
+  --cor-calcada-14: rgb(244 240 231 / 0.14);
+  --cor-funda-60: rgb(33 68 58 / 0.6);
+  --cor-aroeira-12: rgb(47 94 71 / 0.12);
+
+  /* Tipografia */
+  --fonte-texto: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --fonte-titulo: 'Literata Variable', 'Literata', Georgia, serif;
+
+  /* Escala (EXCEÇÃO de acessibilidade: nada abaixo de 16 px) */
+  --texto-min: 1rem;            /* 16 px: rótulos e legendas */
+  --texto-corpo: 1.125rem;      /* 18 px no celular */
+  --texto-botao: 1.125rem;
+  --titulo-secao: 1.625rem;     /* 26 px no celular */
+  --titulo-hero: 2rem;          /* 32 px no celular */
+  --numero-destaque: 2.5rem;    /* 40 px no celular */
+  --altura-linha: 1.55;
+
+  /* Espaço (base 8) */
+  --e-1: 0.5rem;
+  --e-2: 1rem;
+  --e-3: 1.5rem;
+  --e-4: 2rem;
+  --e-5: 2.5rem;
+  --e-6: 3rem;
+  --e-8: 4rem;
+  --e-10: 5rem;
+  --e-12: 6rem;
+
+  --largura-max: 76rem;
+  --raio: 6px;
+  --raio-folha: 24px;
+  --borda: 1px solid var(--cor-casca-16);
+  --foco: 3px solid var(--cor-aroeira-funda);
+  --sombra-folha: 0 -12px 32px var(--cor-casca-08);
+
+  /* Movimento */
+  --dur-micro: 180ms;
+  --dur-entrada: 520ms;
+  --curva: cubic-bezier(0.22, 0.7, 0.2, 1);
+
+  --altura-menu: 4.5rem;
+  --tamanho-flutuante: 3.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --texto-corpo: 1.1875rem;   /* 19 px no desktop */
+    --texto-botao: 1.125rem;
+    --titulo-secao: 2rem;       /* 32 px */
+    --titulo-hero: 3rem;        /* 48 px */
+    --numero-destaque: 3.5rem;  /* 56 px */
+  }
+}
+
+/* Reset enxuto */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-corpo);
+  line-height: var(--altura-linha);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: var(--cor-aroeira-funda); text-underline-offset: 0.2em; }
+
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--cor-aroeira); color: var(--cor-calcada); }
+
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+html { scrollbar-color: var(--cor-aroeira) var(--cor-sombra); }
+
+.oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 2 * var(--e-3), var(--largura-max));
+  margin-inline: auto;
+}
+
+.numero { font-family: var(--fonte-texto); font-variant-numeric: lining-nums tabular-nums; }
+
+.rotulo {
+  font-size: var(--texto-min);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cor-casca-media);
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-1);
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  font-size: var(--texto-botao);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--curva);
+}
+
+.botao:active { transform: translateY(1px); }
+
+.botao--primario {
+  background: var(--cor-aroeira-funda);
+  color: var(--cor-calcada);
+}
+
+.botao--secundario {
+  background: transparent;
+  border-color: var(--cor-casca-media);
+  color: var(--cor-casca);
+}
+
+.botao--claro {
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+}
+
+.botao[disabled] { cursor: not-allowed; opacity: 0.55; }
+
+@media (hover: hover) {
+  .botao--primario:hover { background: var(--cor-aroeira); }
+  .botao--secundario:hover { background: var(--cor-aroeira-12); }
+}
+
+.icone { width: 1.25em; height: 1.25em; flex: none; }
+
+/* Atalho para quem navega pelo teclado: aparece só com o foco. */
+.pular {
+  position: absolute;
+  left: var(--e-2);
+  top: -100%;
+  z-index: 60;
+  padding: var(--e-1) var(--e-2);
+  border-radius: var(--raio);
+  background: var(--cor-aroeira-funda);
+  color: var(--cor-calcada);
+  font-weight: 650;
+}
+
+.pular:focus { top: var(--e-1); }
+
+.nao-encontrada { display: grid; gap: var(--e-3); justify-items: start; padding-block: var(--e-12); }
+.nao-encontrada h1 { font-size: var(--titulo-hero); }
+
+.carregando-pagina { padding: var(--e-6); color: var(--cor-casca-media); }

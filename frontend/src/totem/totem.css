@@ -1,0 +1,252 @@
+/* Totem de toque, em pé (1080 × 1920). Texto corrido em 20 px pela exceção de acessibilidade. */
+.totem {
+  --texto-corpo: 1.25rem;
+  --texto-botao: 1.25rem;
+  --titulo-totem: 2.5rem;
+  --nome-cartao: 2rem;
+
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.totem__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--e-4) var(--e-6);
+  border-bottom: var(--borda);
+}
+
+.totem__marca { display: flex; align-items: center; gap: var(--e-2); }
+.totem__folha { width: 2.25rem; transform: rotate(18deg); }
+
+.totem__nome {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.totem__nome span { margin-top: 0.375rem; font-family: var(--fonte-texto); font-size: var(--texto-min); color: var(--cor-casca-media); }
+
+.totem__hora { font-size: 1.75rem; font-weight: 650; }
+
+.totem__palco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  padding: var(--e-6);
+}
+
+.totem__passos { display: flex; gap: var(--e-4); padding: 0; list-style: none; }
+
+.totem__passos li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--cor-casca-media);
+  font-size: var(--texto-corpo);
+  font-weight: 600;
+}
+
+.totem__passos .numero {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor-casca-media);
+  font-size: 1.125rem;
+}
+
+.totem__passos [aria-current='step'] { color: var(--cor-casca); }
+.totem__passos [aria-current='step'] .numero { background: var(--cor-aroeira-funda); border-color: var(--cor-aroeira-funda); color: var(--cor-calcada); }
+.totem__passos .feito .numero { border-color: var(--cor-aroeira); color: var(--cor-aroeira-funda); }
+
+.totem__titulo { font-size: var(--titulo-totem); outline: none; }
+.totem__apoio { margin-top: calc(-1 * var(--e-2)); color: var(--cor-casca-media); }
+
+/* Etapa 1: exames */
+.totem__exames { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+
+.totem__exame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 24rem;
+  padding: var(--e-5);
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-sombra);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--curva);
+}
+
+.totem__exame:active { transform: scale(0.985); }
+
+.totem__exame-nome { font-family: var(--fonte-titulo); font-size: var(--nome-cartao); line-height: 1.15; }
+
+.totem__marcador {
+  position: absolute;
+  top: var(--e-3);
+  right: var(--e-3);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor-casca-media);
+  color: transparent;
+}
+
+.totem__marcador .icone { width: 1.75rem; height: 1.75rem; }
+
+.totem__exame[aria-pressed='true'] { border-color: var(--cor-aroeira-funda); background: var(--cor-aroeira-12); }
+.totem__exame[aria-pressed='true'] .totem__marcador { background: var(--cor-aroeira-funda); border-color: var(--cor-aroeira-funda); color: var(--cor-calcada); }
+
+/* Etapa 2: atendimento */
+.totem__atendimentos { display: grid; gap: var(--e-2); }
+
+.totem__atendimento {
+  display: grid;
+  gap: 0.375rem;
+  min-height: 10rem;
+  padding: var(--e-4) var(--e-5);
+  align-content: center;
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-sombra);
+  text-align: left;
+  cursor: pointer;
+}
+
+.totem__atendimento:active { border-color: var(--cor-aroeira-funda); }
+.totem__atendimento-nome { font-family: var(--fonte-titulo); font-size: 1.75rem; }
+.totem__atendimento-apoio { color: var(--cor-casca-media); }
+
+.totem__duvida {
+  align-self: start;
+  min-height: 4.5rem;
+  padding: 0 var(--e-4);
+  border: 0;
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-aroeira-funda);
+  font-size: var(--texto-botao);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* Rodapé de ação, sempre embaixo, ao alcance da mão. */
+.totem__rodape { margin-top: auto; display: grid; gap: var(--e-2); justify-items: stretch; }
+.totem__continuar,
+.totem__voltar { min-height: 6rem; font-size: 1.5rem; }
+.totem__voltar { justify-self: start; padding-inline: var(--e-5); }
+.totem__volta { text-align: center; color: var(--cor-casca-media); }
+
+/* Etapa 3: a senha */
+.totem__ticket {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-6) var(--e-5);
+  border-radius: var(--raio);
+  background: var(--cor-sombra);
+}
+
+.totem__ticket-topo { display: grid; gap: 0.25rem; padding-bottom: var(--e-4); border-bottom: var(--borda); }
+.totem__codigo { font-family: var(--fonte-texto); font-size: 3.5rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.05; outline: none; }
+.totem__detalhe { color: var(--cor-casca-media); }
+
+.totem__falta { display: grid; grid-template-columns: 10rem 1fr; gap: var(--e-5); align-items: center; padding-block: var(--e-3); }
+.totem__falta p { font-size: 1.25rem; }
+.totem__falta strong { display: block; font-family: var(--fonte-titulo); font-size: 2rem; font-weight: 500; line-height: 1.2; margin-bottom: var(--e-1); }
+.totem__ticket-folha { transform: rotate(-6deg); }
+
+.totem__qr {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: var(--e-4);
+  align-items: center;
+  padding: var(--e-3);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+}
+
+.totem__qr-imagem { padding: var(--e-2); background: var(--cor-branca); border-radius: var(--raio); }
+.totem__qr-titulo { font-family: var(--fonte-titulo); font-size: 1.75rem; margin-bottom: var(--e-1); }
+.totem__qr-codigo { margin-top: var(--e-2); font-weight: 700; }
+
+.totem__impressao { display: flex; align-items: center; gap: var(--e-1); font-weight: 650; color: var(--cor-aroeira-funda); }
+
+/* Fora do horário */
+.totem__fechado { margin: auto 0; display: grid; gap: var(--e-4); justify-items: start; }
+.totem__fechado .totem__ticket-folha { width: 8rem; }
+
+/* Ferramenta em janela */
+.totem__dialogo {
+  width: min(100% - 4rem, 60rem);
+  max-height: 90svh;
+  padding: var(--e-5);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+  color: var(--cor-casca);
+}
+
+.totem__dialogo::backdrop { background: var(--cor-funda-60); }
+.totem__dialogo-topo { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); margin-bottom: var(--e-4); }
+.totem__dialogo-topo h2 { font-size: 2rem; }
+.totem__dialogo .ferramenta__pergunta,
+.totem__dialogo .ferramenta__resultado { font-size: 2rem; }
+.totem__dialogo .ferramenta__grupos li { font-size: var(--texto-corpo); }
+
+.totem__erro { min-height: 1.6em; margin: 0; color: var(--cor-pimenta); font-weight: 650; }
+
+.totem__agora {
+  margin: 0;
+  padding: var(--e-2) var(--e-6);
+  border-top: var(--borda);
+  color: var(--cor-casca-media);
+}
+
+/* Dentro da demonstração, o totem vira um painel da página, sem ocupar a tela inteira. */
+.totem--embutido { min-height: 0; border: var(--borda); border-radius: var(--raio); background: var(--cor-calcada); }
+.totem--embutido .totem__topo { padding: var(--e-2) var(--e-3); }
+.totem--embutido .totem__palco { padding: var(--e-3); }
+
+/* Ticket impresso (térmica de 80 mm): só aparece na impressão. */
+.ticket-impresso { display: none; }
+
+@media print {
+  @page { size: 80mm auto; margin: 4mm; }
+
+  body * { visibility: hidden; }
+
+  .ticket-impresso,
+  .ticket-impresso * { visibility: visible; }
+
+  .ticket-impresso {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72mm;
+    color: var(--cor-casca);
+    background: var(--cor-branca);
+    font-size: 12pt;
+    text-align: center;
+  }
+
+  .ticket-impresso p { margin: 0 0 2mm; }
+  .ticket-impresso__marca { font-weight: 700; }
+  .ticket-impresso__codigo { font-size: 40pt; font-weight: 700; line-height: 1.1; }
+  .ticket-impresso__qr { width: 40mm; margin: 2mm auto; }
+}

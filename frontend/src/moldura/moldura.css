@@ -1,0 +1,31 @@
+.moldura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background:
+    radial-gradient(circle at 70% 30%, var(--cor-aroeira-12), transparent 60%),
+    var(--cor-sombra);
+}
+
+.moldura__desenho { width: 46%; max-width: 14rem; opacity: 0.28; transform: rotate(-14deg) translateY(-6%); }
+
+.moldura__legenda {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--e-2) var(--e-3);
+  background: var(--cor-calcada-92);
+  font-size: var(--texto-min);
+  color: var(--cor-casca);
+}
+
+.moldura--foto { background: var(--cor-sombra); }
+
+.moldura--foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,108 @@
+.admin { display: grid; gap: var(--e-4); padding: var(--e-4); }
+.admin__titulo { font-size: var(--titulo-secao); }
+
+.admin__grade { display: grid; gap: var(--e-3); grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 64rem) {
+  .admin__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .admin__bloco--largo { grid-column: 1 / -1; }
+}
+
+.admin__bloco {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--cor-calcada);
+}
+
+.admin__bloco h2 { font-size: 1.5rem; }
+
+.admin__form { display: grid; gap: var(--e-2); }
+.admin__form fieldset { display: grid; gap: var(--e-1); margin: 0; padding: 0; border: 0; }
+.admin__form legend { margin-bottom: var(--e-1); font-weight: 650; }
+
+.admin label { display: grid; gap: 0.25rem; font-weight: 550; }
+
+.admin input:not([type='checkbox']):not([type='radio']),
+.admin select {
+  min-height: 3rem;
+  padding: 0 var(--e-2);
+  border: 2px solid var(--cor-casca-media);
+  border-radius: var(--raio);
+  background: var(--cor-branca);
+  font: inherit;
+}
+
+.admin input[type='number'] { max-width: 7rem; }
+
+.admin label.admin__opcao {
+  display: flex;
+  gap: var(--e-1);
+  align-items: flex-start;
+  padding: var(--e-2);
+  border: var(--borda);
+  border-radius: var(--raio);
+  font-weight: 400;
+}
+
+.admin__opcao input { margin-top: 0.35rem; accent-color: var(--cor-aroeira-funda); width: 1.25rem; height: 1.25rem; }
+
+.admin__linha { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: end; }
+.admin__linha > label { flex: 1 1 14rem; }
+
+.admin__periodo { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: end; }
+
+.admin__numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--e-2);
+  margin: 0;
+}
+
+.admin__numeros div { padding: var(--e-2); border-radius: var(--raio); background: var(--cor-sombra); }
+.admin__numeros dt { color: var(--cor-casca-media); font-size: var(--texto-min); }
+.admin__numeros dd { margin: 0; font-size: var(--numero-destaque); line-height: 1.1; color: var(--cor-aroeira-funda); }
+.admin__numeros small { font-size: var(--texto-min); }
+
+.admin__graficos { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.admin__grafico { display: grid; gap: var(--e-2); margin: 0; }
+.admin__grafico figcaption { font-weight: 650; }
+
+.admin__barras { display: grid; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.admin__barras li { display: grid; grid-template-columns: 3rem 1fr 2.5rem; gap: var(--e-1); align-items: center; }
+.admin__barra-rotulo { color: var(--cor-casca-media); }
+.admin__barra { height: 1.25rem; border-radius: 3px; background: var(--cor-sombra); overflow: hidden; }
+
+.admin__barra span {
+  display: block;
+  height: 100%;
+  width: calc(var(--tamanho) * 100%);
+  background: var(--cor-aroeira);
+}
+
+.admin__tabela { width: 100%; border-collapse: collapse; }
+.admin__tabela th, .admin__tabela td { padding: var(--e-1); border-bottom: var(--borda); text-align: left; }
+.admin__tabela th { font-size: var(--texto-min); color: var(--cor-casca-media); }
+
+.admin__lista { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.admin__lista li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  align-items: center;
+  padding-block: var(--e-1);
+  border-bottom: var(--borda);
+}
+
+.admin__lista-nome { display: grid; flex: 1 1 12rem; font-weight: 600; }
+.admin__lista-nome small { font-size: var(--texto-min); font-weight: 400; color: var(--cor-casca-media); }
+
+.admin label.admin__chave { display: flex; gap: 0.5rem; align-items: center; font-weight: 500; min-height: 2.75rem; }
+.admin__chave input { width: 1.25rem; height: 1.25rem; accent-color: var(--cor-aroeira-funda); }
+
+.admin__mensagem { min-height: 1.6em; margin: 0; color: var(--cor-aroeira-funda); font-weight: 600; }
+.admin__mensagem--erro { color: var(--cor-pimenta); }
+.admin__vazio { color: var(--cor-casca-media); }
