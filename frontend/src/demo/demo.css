@@ -64,6 +64,7 @@
 }
 
 .demo__painel { display: grid; gap: var(--e-1); align-content: start; min-width: 0; }
+.demo__painel > * { min-width: 0; }
 .demo__rotulo { font-family: var(--fonte-texto); font-size: var(--texto-min); font-weight: 650; color: var(--cor-casca-media); }
 
 .demo__guiche { border: var(--borda); border-radius: var(--raio); background: var(--cor-calcada); }

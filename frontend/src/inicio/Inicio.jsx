@@ -123,7 +123,9 @@ export default function Inicio() {
               </div>
               <div>
                 <dt>de espera estimada</dt>
-                <dd className="numero">{situacao ? textoDaFaixa(situacao.esperaNormal) : '—'}</dd>
+                <dd className="numero">
+                  {!situacao ? '—' : situacao.esperaNormal.maximo === 0 ? '0 min' : textoDaFaixa(situacao.esperaNormal)}
+                </dd>
               </div>
               <div>
                 <dt>guichês atendendo</dt>

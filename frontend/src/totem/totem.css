@@ -43,7 +43,7 @@
   padding: var(--e-6);
 }
 
-.totem__passos { display: flex; gap: var(--e-4); padding: 0; list-style: none; }
+.totem__passos { display: flex; flex-wrap: wrap; gap: var(--e-4); padding: 0; list-style: none; }
 
 .totem__passos li {
   display: flex;
@@ -235,6 +235,7 @@
 .totem--embutido .totem__exame-nome { overflow-wrap: anywhere; }
 .totem--embutido .totem__agora { padding: var(--e-2) var(--e-3); }
 .totem--embutido .totem__exames { gap: var(--e-2); }
+
 
 /* Ticket impresso (térmica de 80 mm): só aparece na impressão. */
 .ticket-impresso { display: none; }
